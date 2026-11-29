@@ -5,10 +5,12 @@
    data-slide="N"; the one showing has .is-active. The dots in the nav set
    how many slides there are.
 
-   It moves on by itself every 14 seconds (AUTO_ADVANCE_MS). Once someone
-   flips it (the arrows, a dot, a swipe, or the left and right arrow keys
-   once it has focus), it stops moving on its own and stays under their
-   control. It also holds still while the pointer is over it or something
+   It goes round once by itself, then stops: a video slide moves on when
+   its videos have played through once, a still one after 5 seconds
+   (STILL_MS), and when it's back on the first slide it stays there, its
+   videos looping. Once someone flips it (the arrows, a dot, a swipe, or
+   the left and right arrow keys once it has focus), it stops moving on its
+   own too. It also holds still while the pointer is over it or something
    in it has focus, while it's off screen or the tab is hidden, and always
    for readers who have asked for reduced motion.
 
@@ -30,8 +32,8 @@
 	var current = 0;
 	var onScreen = true;
 	var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-	var AUTO_ADVANCE_MS = 14000;
-	var autoAdvance = true;   // until someone flips it
+	var STILL_MS = 5000;
+	var autoAdvance = true;   // until it has gone round once, or someone flips it
 	var held = false;         // pointer over it, or focus inside it
 	var timer = null;
 
@@ -93,13 +95,25 @@
 		schedule();
 	}
 
-	// Count down to the next slide, from the start, whenever the slide
-	// changes or the carousel can move again.
+	function canAdvance() {
+		return autoAdvance && !held && canPlay();
+	}
+
+	// Move on by itself. Arriving back at the first slide ends the tour.
+	function advance() {
+		var next = (current + 1) % count;
+		if (next === 0) autoAdvance = false;
+		show(next);
+	}
+
+	// A still slide counts down to the next, from the start, whenever the
+	// slide changes or the carousel can move again. A video slide has no
+	// countdown: it moves on when its videos end (below).
 	function schedule() {
 		clearTimeout(timer);
 		timer = null;
-		if (!autoAdvance || held || !canPlay()) return;
-		timer = setTimeout(function () { show(current + 1); }, AUTO_ADVANCE_MS);
+		if (!canAdvance() || videos(current).length) return;
+		timer = setTimeout(advance, STILL_MS);
 	}
 
 	// Someone flipped it: from now on it moves only when they do.
@@ -109,12 +123,15 @@
 		show(n);
 	}
 
-	// When every video on the showing slide has ended, play them all again.
+	// When every video on the showing slide has ended, move on (on the
+	// first time round), or else play them all again.
 	Array.prototype.forEach.call(root.querySelectorAll("video"), function (v) {
 		v.addEventListener("ended", function () {
 			var n = Number(v.getAttribute("data-slide"));
 			if (n !== current) return;
-			if (videos(n).every(function (x) { return x.ended; })) playFromStart(n);
+			if (!videos(n).every(function (x) { return x.ended; })) return;
+			if (canAdvance()) advance();
+			else playFromStart(n);
 		});
 	});
 
