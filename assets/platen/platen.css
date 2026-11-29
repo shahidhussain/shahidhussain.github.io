@@ -51,29 +51,19 @@
 	}
 
 /* --------------------------------------------------------------------------
-   Download area: the Mac download button and "coming soon" badges.
-
-   These use the theme's own `.button` inside `ul.actions`, the same markup
-   as the buttons on the Zoe and Zephy page. A "coming soon" badge is a
-   <span>, not a link, so it also loses the theme's hover colour and
-   pointer: it looks like the site's buttons but doesn't invite a click.
-   (The theme's own `.disabled` class is not used: it fades a button to 25%
-   opacity.)
+   Download area: the Mac download button, with the theme's own `.button`
+   inside `ul.actions` (the same markup as the Zoe and Zephy page), and
+   small lines of detail under it.
    -------------------------------------------------------------------------- */
 
-.platen .platen-soon {
+.platen .platen-download {
 	margin-bottom: 1rem;
 }
-
-	.platen .platen-soon span.button {
-		pointer-events: none;
-		cursor: default;
-	}
 
 .platen .platen-requirements {
 	font-size: 0.85rem;
 	color: var(--platen-muted);
-	margin-bottom: 0;
+	margin-bottom: 0.25rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -241,21 +231,50 @@
 				background: rgba(0, 0, 0, 0.7);
 			}
 
-.platen .platen-credit {
-	margin: 1.25rem 0 0 0;
+/* One caption per slide, stacked in the same grid cell so the space they
+   take is the tallest one's and nothing below jumps as they change. */
+.platen-captions {
+	display: grid;
+	margin-top: 2rem;
 	text-align: center;
-	font-size: 0.75rem;
-	color: var(--platen-muted);
+}
+
+	.platen .platen-caption {
+		grid-area: 1 / 1;
+		margin: 0;
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+	}
+
+		.platen .platen-caption.is-active {
+			opacity: 1;
+			visibility: visible;
+			transition: opacity 0.5s ease, visibility 0s;
+		}
+
+	/* The credit a CC BY picture needs, under its caption. */
+	.platen .platen-credit {
+		display: block;
+		margin-top: 0.35rem;
+		font-size: 0.75rem;
+		color: var(--platen-muted);
+	}
+
+.platen .platen-captions + .platen-carousel-nav {
+	margin-top: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.platen-slide {
+	.platen-slide,
+	.platen .platen-caption {
 		transition: none;
 	}
 }
 
 /* --------------------------------------------------------------------------
-   Three points, side by side. Plain text: no cards or icons.
+   Six points in two rows of three: what it does, then why to trust it.
+   Plain text: no cards or icons.
    -------------------------------------------------------------------------- */
 
 .platen-features {
@@ -276,13 +295,46 @@
 	}
 
 /* --------------------------------------------------------------------------
-   Note on DRM, and the links row.
+   Where to find books: three sources side by side, then the note on DRM.
+   Then the links row.
    -------------------------------------------------------------------------- */
+
+.platen-books {
+	text-align: center;
+	margin-bottom: 4rem;
+}
+
+	.platen .platen-books h2 {
+		font-size: 1.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.platen .platen-books-intro {
+		color: var(--platen-muted);
+		margin-bottom: 2.5rem;
+	}
+
+	.platen-sources {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 3rem;
+		margin-bottom: 2.5rem;
+	}
+
+		.platen .platen-sources h3 {
+			font-size: 1rem;
+			line-height: 1.5;
+			margin: 0 0 0.5rem 0;
+		}
+
+		.platen .platen-sources p {
+			margin: 0;
+		}
 
 .platen .platen-note {
 	color: var(--platen-muted);
 	max-width: 42rem;
-	margin: 0 auto 2rem auto;
+	margin: 0 auto;
 	text-align: center;
 }
 
@@ -336,7 +388,8 @@
 		width: 11.5rem;
 	}
 
-	.platen-features {
+	.platen-features,
+	.platen-sources {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 2rem;
 	}
@@ -353,15 +406,15 @@
 		margin: 3.5rem 0;
 	}
 
-	/* The phone and the window stack, phone first. */
+	/* Only the iPhone: a Mac window this narrow is too small to read,
+	   and doubles the carousel's height. (carousel.js leaves hidden
+	   videos out.) */
 	.platen-shots {
-		flex-direction: column;
-		align-items: center;
-		gap: 3rem;
+		justify-content: center;
 	}
 
 	.platen-mac {
-		width: 100%;
+		display: none;
 	}
 
 	.platen-phone {

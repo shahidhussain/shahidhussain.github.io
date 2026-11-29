@@ -4,18 +4,50 @@
 #
 #  Uses `layout: default` (like /writing/all/) because the page supplies its
 #  own section markup. Its styles live in /assets/platen/platen.css, scoped
-#  under `.platen`, and are loaded by this page and its privacy and support pages only.
+#  under `.platen`, and are loaded by this page and its privacy and support
+#  pages only.
 #
-#  `image` is the link-preview picture (og:image), via jekyll-seo-tag.
+#  `image` is the link-preview picture (og:image), via jekyll-seo-tag:
+#  an iPhone and Mac pair made from the read aloud videos' first frames.
+#
+#  EACH MAC RELEASE: update `mac_version` and `mac_size` below, when the new
+#  appcast.xml goes up. The download link, the line under the button and
+#  the app details for search engines all read them from here.
 # ============================================================================
 layout: default
 permalink: /projects/platen-reader/
 title: Platen Reader
-description: "Platen Reader is a free, open source EPUB viewer for Mac and iPhone. Double-click a file and you're back on the page where you left off. No library, no importing, no account."
-image: /assets/platen/icon.png
+description: "Platen Reader is a free ebook reader for iPhone and Mac. Open a book and pick up where you left off, or have it read to you in a natural voice. No library, no account."
+image: /assets/platen/share.jpg
+mac_version: "1.0.26"
+mac_size: "5 MB"
 ---
+{%- capture mac_download -%}https://github.com/shahidhussain/platen-reader/releases/download/v{{ page.mac_version }}/Platen-Reader-{{ page.mac_version }}.dmg{%- endcapture -%}
 <link rel="stylesheet" href="{{ '/assets/platen/platen.css' | relative_url }}" />
 <script src="{{ '/assets/platen/carousel.js' | relative_url }}" defer></script>
+
+<!-- App details for search engines (schema.org), alongside the page details
+     jekyll-seo-tag writes. -->
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "SoftwareApplication",
+	"name": "Platen Reader",
+	"description": {{ page.description | jsonify }},
+	"applicationCategory": "ReferenceApplication",
+	"operatingSystem": "macOS 14 or later",
+	"softwareVersion": {{ page.mac_version | jsonify }},
+	"downloadUrl": {{ mac_download | jsonify }},
+	"fileSize": {{ page.mac_size | jsonify }},
+	"image": {{ '/assets/platen/icon.png' | absolute_url | jsonify }},
+	"screenshot": {{ '/assets/platen/share.jpg' | absolute_url | jsonify }},
+	"url": {{ page.url | absolute_url | jsonify }},
+	"license": "https://www.mozilla.org/en-US/MPL/2.0/",
+	"isAccessibleForFree": true,
+	"offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+	"author": { "@type": "Person", "name": "Shahid Hussain", "url": {{ '/' | absolute_url | jsonify }} }
+}
+</script>
 
 <section class="wrapper style1 platen" lang="en-GB">
 	<div class="inner">
@@ -27,27 +59,30 @@ image: /assets/platen/icon.png
 				<h1>Platen Reader</h1>
 			</header>
 
-			<p class="platen-intro">A free, open source EPUB viewer for Mac and iPhone. Double-click a file and you&rsquo;re back on the page where you left off. No library, no importing, no account.</p>
+			<p class="platen-intro">A free ebook reader for iPhone and Mac. Open a book and pick up where you left off, or have it read to you in a natural voice.</p>
 
 			<!--
-				Mac download: the disk image on the GitHub release. Update this
-				link with each release, when the new appcast.xml goes up.
-				TODO: replace "iPhone: coming soon" with the App Store badge.
+				The Mac download is the disk image on the GitHub release (see
+				mac_version at the top). The iPhone app isn't out yet, so it's a
+				line of text rather than a button nobody can press.
+				TODO: when it's on the App Store, add its badge beside the Mac
+				button, on the left, and drop the "coming soon" line.
 			-->
-			<ul class="actions special platen-soon" aria-label="Downloads">
-				<li><span class="button">iPhone: coming soon</span></li>
-				<li><a href="https://github.com/shahidhussain/platen-reader/releases/download/v1.0.26/Platen-Reader-1.0.26.dmg" class="button primary">Download for Mac</a></li>
+			<ul class="actions special platen-download" aria-label="Downloads">
+				<li><a href="{{ mac_download }}" class="button primary">Download for Mac</a></li>
 			</ul>
-			<p class="platen-requirements">iOS 17 or later &middot; macOS 14 or later</p>
+			<p class="platen-requirements">Version {{ page.mac_version }} &middot; {{ page.mac_size }} &middot; macOS 14 or later</p>
+			<p class="platen-requirements">Coming soon for iPhone (iOS 17 or later).</p>
 		</div>
 
 		<!--
 			Screenshot carousel. Each slide is a pair, iPhone (left) and Mac
-			(right), and both change together. Assets come from the app repo's
-			marketing/website-screenshots/carousel/web/.
+			(right), and both change together, along with its caption. Assets
+			come from the app repo's marketing/website-screenshots/carousel/web/.
+			On phones only the iPhone shows.
 
 			To add a slide: add one item with the next data-slide number to EACH
-			frame, and a dot button to the nav. The script
+			frame and to the captions, and a dot button to the nav. The script
 			(/assets/platen/carousel.js) counts the dots.
 
 			Slide 0 is two videos with no controls. They start together, and
@@ -57,7 +92,7 @@ image: /assets/platen/icon.png
 			itself (videos, then 5 seconds per still) and stops back on the
 			videos; see carousel.js.
 
-			Lory Dory is CC BY 4.0, so it needs the credit line below the nav.
+			Lory Dory is CC BY 4.0, so its caption must keep the credit.
 		-->
 		<div class="platen-carousel" role="region" aria-roledescription="carousel" aria-label="Screenshots">
 
@@ -77,38 +112,75 @@ image: /assets/platen/icon.png
 
 			</div>
 
+			<div class="platen-captions">
+				<p class="platen-caption is-active" data-slide="0">Read aloud follows each word as it&rsquo;s spoken.</p>
+				<p class="platen-caption" data-slide="1" aria-hidden="true">Picture books fill the screen.<span class="platen-credit"><i>Lory Dory</i> by Brendon O&rsquo;Neill, illustrated by Sonia Dearling, from <a href="https://bookdash.org/">Book Dash</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span></p>
+				<p class="platen-caption" data-slide="2" aria-hidden="true">Covers shown in full, against their own colours.</p>
+			</div>
+
 			<div class="platen-carousel-nav">
 				<button type="button" class="platen-carousel-prev" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
 				<div class="platen-carousel-dots">
 					<button type="button" aria-label="Read aloud" aria-current="true"></button>
-					<button type="button" aria-label="A picture book"></button>
-					<button type="button" aria-label="A book cover"></button>
+					<button type="button" aria-label="Picture books"></button>
+					<button type="button" aria-label="Covers"></button>
 				</div>
 				<button type="button" class="platen-carousel-next" aria-label="Next screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
 			</div>
 
-			<p class="platen-credit"><i>Lory Dory</i> by Brendon O&rsquo;Neill, illustrated by Sonia Dearling, from <a href="https://bookdash.org/">Book Dash</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-
 		</div>
 
+		<!-- Six points: what it does (top row), then why to trust it. -->
 		<div class="platen-features">
 			<section>
-				<h2>Your files stay where they are</h2>
-				<p>Open a book from Finder, iCloud Drive or a network share. Platen reads it where it is. There&rsquo;s no library to set up and nothing to lock you in: your books stay ordinary files that open in any app.</p>
+				<h2>Read aloud</h2>
+				<p>Have a book read to you, with each word underlined as it goes. English books can use a natural voice that runs on your device.</p>
 			</section>
 			<section>
-				<h2>Books look the way they were made</h2>
-				<p>Platen respects the publisher&rsquo;s typography by default. Change the font, margins or spacing if you like, and switch any change off again.</p>
+				<h2>Opens most ebooks</h2>
+				<p>EPUB, Kobo EPUB, MOBI, AZW3, PDF and plain text, as long as they&rsquo;re DRM-free. Every book opens where you left off.</p>
 			</section>
 			<section>
-				<h2>Nothing to sign up for</h2>
-				<p>Free and open source under MPL 2.0. No account, no subscription and no tracking.</p>
+				<h2>Books as they were made</h2>
+				<p>Platen keeps the publisher&rsquo;s typography by default. Change the font, margins or spacing if you like, and switch any change off again.</p>
+			</section>
+			<section>
+				<h2>Your files stay put</h2>
+				<p>Open books from Finder, Files, iCloud Drive or a network drive. There&rsquo;s no library to set up and nothing to lock you in.</p>
+			</section>
+			<section>
+				<h2>Nothing collected</h2>
+				<p>No account, no analytics and no advertising. What you read stays on your device. <a href="{{ '/projects/platen-reader/privacy/' | relative_url }}">Privacy</a></p>
+			</section>
+			<section>
+				<h2>Free and open source</h2>
+				<p>Free to use, with the <a href="https://github.com/shahidhussain/platen-reader">source code on GitHub</a> under the Mozilla Public License 2.0.</p>
 			</section>
 		</div>
 
 		<hr class="major" />
 
-		<p class="platen-note">Platen opens DRM-free EPUB files. Books bought from Kindle or Apple Books can&rsquo;t be opened (<a href="{{ '/projects/platen-reader/support/#drm' | relative_url }}">here&rsquo;s why</a>). Looking for something to read? <a href="https://standardebooks.org/">Standard Ebooks</a>, <a href="https://www.gutenberg.org/">Project Gutenberg</a> and the <a href="https://www.thempoweredpro.com/library">MPOWERED Public Library</a> have thousands of free, DRM-free books that open in Platen.</p>
+		<div class="platen-books">
+			<h2>Where to find books</h2>
+			<p class="platen-books-intro">Thousands of books are free, DRM-free and ready to open in Platen.</p>
+
+			<div class="platen-sources">
+				<section>
+					<h3><a href="https://standardebooks.org/">Standard Ebooks</a></h3>
+					<p>Public-domain classics, carefully edited and beautifully typeset.</p>
+				</section>
+				<section>
+					<h3><a href="https://www.gutenberg.org/">Project Gutenberg</a></h3>
+					<p>The oldest digital library, with tens of thousands of free books.</p>
+				</section>
+				<section>
+					<h3><a href="https://www.thempoweredpro.com/library">MPOWERED Public Library</a></h3>
+					<p>Free classics with newly designed covers, in every format Platen opens.</p>
+				</section>
+			</div>
+
+			<p class="platen-note">Books bought from Kindle or Apple Books are locked to those apps, so Platen can&rsquo;t open them. <a href="{{ '/projects/platen-reader/support/#drm' | relative_url }}">Here&rsquo;s why</a>.</p>
+		</div>
 
 		<p class="platen-links">
 			<a href="https://github.com/shahidhussain/platen-reader">Source code on GitHub</a><span class="platen-sep" aria-hidden="true">&middot;</span>

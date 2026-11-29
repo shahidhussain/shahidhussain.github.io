@@ -41,8 +41,12 @@
 		return Array.prototype.slice.call(root.querySelectorAll('[data-slide="' + n + '"]'));
 	}
 
+	// A slide's videos that are showing: on phones the Mac frame is hidden,
+	// and its video is left out so the iPhone one never waits for it.
 	function videos(n) {
-		return items(n).filter(function (el) { return el.tagName === "VIDEO"; });
+		return items(n).filter(function (el) {
+			return el.tagName === "VIDEO" && el.offsetParent !== null;
+		});
 	}
 
 	function canPlay() {
