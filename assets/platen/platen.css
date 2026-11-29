@@ -71,29 +71,52 @@
 }
 
 /* --------------------------------------------------------------------------
-   Screenshots: an iPhone and a Mac window, side by side.
+   Screenshot carousel: an iPhone and a Mac window, side by side. Each frame
+   holds one picture or video per slide, stacked; the one marked
+   .is-active fades in (set by /assets/platen/carousel.js).
    -------------------------------------------------------------------------- */
+
+.platen-carousel {
+	margin: 5rem 0;
+}
 
 .platen-shots {
 	display: flex;
 	align-items: flex-end;
 	justify-content: center;
 	gap: 3rem;
-	margin: 5rem 0;
 }
 
-	.platen-shots img {
+	.platen-slide {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+		transition: opacity 0.5s ease;
 	}
 
-/* Mac window: the screenshot has its own title bar; this adds the corners,
-   hairline edge and shadow a window has on the desktop. */
+		.platen-slide.is-active {
+			opacity: 1;
+		}
+
+	/* No play button, ever: on iPhones in Low Power Mode, Safari won't
+	   autoplay and would otherwise draw one over the video. */
+	.platen-slide::-webkit-media-controls-start-playback-button {
+		display: none !important;
+		-webkit-appearance: none;
+	}
+
+/* Mac window: corners, hairline edge and the shadow a window has on the
+   desktop. The pictures are 1280 by 800. */
 .platen-mac {
+	position: relative;
 	flex: 1 1 auto;
 	max-width: 40rem;
 	min-width: 0;
+	aspect-ratio: 1280 / 800;
 	background: #ffffff;
 	border: 1px solid var(--platen-border);
 	border-radius: 10px;
@@ -101,36 +124,126 @@
 	overflow: hidden;
 }
 
-/* iPhone: a drawn frame around the screenshot. */
+/* iPhone: a drawn frame around the screen. */
 .platen-phone {
+	position: relative;
 	flex: 0 0 auto;
 	width: 13rem;
-	aspect-ratio: 9 / 19.5;
+	aspect-ratio: 660 / 1434;
 	background: #ffffff;
 	border: 0.45rem solid #1d1d1f;
 	border-radius: 2.25rem;
 	box-shadow: var(--platen-shadow);
-	position: relative;
 	overflow: hidden;
 }
 
-	.platen-phone img {
-		height: 100%;
-		object-fit: cover;
-	}
-
-	/* The camera cut-out at the top of the screen. */
+	/* The camera cut-out at the top of the screen. Sized and placed as a
+	   share of the screen, to sit exactly over the one drawn into the
+	   read aloud video, so the two never show side by side. */
 	.platen-phone::before {
 		content: "";
 		position: absolute;
-		top: 0.5rem;
+		z-index: 1;
+		top: 1.3%;
 		left: 50%;
 		transform: translateX(-50%);
-		width: 3.6rem;
-		height: 1rem;
-		border-radius: 0.5rem;
-		background: #1d1d1f;
+		width: 22.5%;
+		aspect-ratio: 148 / 60;
+		border-radius: 999px;
+		background: #000000;
 	}
+
+/* Previous, dots, next. Plain buttons: the theme's button styles are
+   cleared first. */
+.platen .platen-carousel-nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+	.platen .platen-carousel-nav button {
+		all: unset;
+		box-sizing: border-box;
+		cursor: pointer;
+		border-radius: 999px;
+	}
+
+		.platen .platen-carousel-nav button:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 3px;
+		}
+
+	.platen .platen-carousel-prev,
+	.platen .platen-carousel-next {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid var(--platen-border);
+		color: var(--platen-muted);
+		transition: color 0.2s ease, border-color 0.2s ease;
+	}
+
+		.platen .platen-carousel-prev:hover,
+		.platen .platen-carousel-next:hover {
+			color: #000000;
+			border-color: rgba(0, 0, 0, 0.35);
+		}
+
+		.platen-carousel-nav svg {
+			width: 1.1rem;
+			height: 1.1rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+	.platen-carousel-dots {
+		display: flex;
+		gap: 0.25rem;
+	}
+
+		/* A 24px target around an 8px dot. */
+		.platen .platen-carousel-dots button {
+			position: relative;
+			width: 1.5rem;
+			height: 1.5rem;
+		}
+
+			.platen .platen-carousel-dots button::after {
+				content: "";
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				width: 0.5rem;
+				height: 0.5rem;
+				margin: -0.25rem 0 0 -0.25rem;
+				border-radius: 50%;
+				background: rgba(0, 0, 0, 0.2);
+				transition: background 0.2s ease;
+			}
+
+			.platen .platen-carousel-dots button[aria-current="true"]::after {
+				background: rgba(0, 0, 0, 0.7);
+			}
+
+.platen .platen-credit {
+	margin: 1.25rem 0 0 0;
+	text-align: center;
+	font-size: 0.75rem;
+	color: var(--platen-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.platen-slide {
+		transition: none;
+	}
+}
 
 /* --------------------------------------------------------------------------
    Three points, side by side. Plain text: no cards or icons.
@@ -227,12 +340,15 @@
 		padding-top: 3.5rem;
 	}
 
+	.platen-carousel {
+		margin: 3.5rem 0;
+	}
+
 	/* The phone and the window stack, phone first. */
 	.platen-shots {
 		flex-direction: column;
 		align-items: center;
 		gap: 3rem;
-		margin: 3.5rem 0;
 	}
 
 	.platen-mac {

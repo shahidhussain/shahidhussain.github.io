@@ -15,6 +15,7 @@ description: "Platen Reader is a free, open source EPUB viewer for Mac and iPhon
 image: /assets/platen/icon.png
 ---
 <link rel="stylesheet" href="{{ '/assets/platen/platen.css' | relative_url }}" />
+<script src="{{ '/assets/platen/carousel.js' | relative_url }}" defer></script>
 
 <section class="wrapper style1 platen" lang="en-GB">
 	<div class="inner">
@@ -41,20 +42,51 @@ image: /assets/platen/icon.png
 		</div>
 
 		<!--
-			Screenshots from the app, made by the screenshot pipeline in the app
-			repo (marketing/website-screenshots/web/). The Mac one includes its
-			own title bar; the iPhone one sits in a drawn phone frame. iPhone comes
-			first (on the left), here and in the download buttons above.
+			Screenshot carousel. Each slide is a pair, iPhone (left) and Mac
+			(right), and both change together. Assets come from the app repo's
+			marketing/website-screenshots/carousel/web/.
+
+			To add a slide: add one item with the next data-slide number to EACH
+			frame, and a dot button to the nav. The script
+			(/assets/platen/carousel.js) counts the dots.
+
+			Slide 0 is two videos with no controls. They start together, and
+			when both have finished they restart together, so they stay in step
+			(the Mac one is shorter and holds on its last frame). They only
+			play while their slide is showing. The carousel never moves on its
+			own: it changes only when someone flips it.
+
+			Lory Dory is CC BY 4.0, so it needs the credit line below the nav.
 		-->
-		<div class="platen-shots">
+		<div class="platen-carousel" role="region" aria-roledescription="carousel" aria-label="Screenshots">
 
-			<div class="platen-phone">
-				<img src="{{ '/assets/platen/iphone-earnest.png' | relative_url }}" width="660" height="1434" alt="The Importance of Being Earnest open in Platen Reader on an iPhone, with the speakers' names set beside their lines" />
+			<div class="platen-shots">
+
+				<div class="platen-phone">
+					<video class="platen-slide is-active" data-slide="0" src="{{ '/assets/platen/iphone-read-aloud.mp4' | relative_url }}" poster="{{ '/assets/platen/iphone-read-aloud-poster.jpg' | relative_url }}" width="660" height="1434" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Platen reading Jane Eyre aloud on an iPhone, underlining each word as it's spoken"></video>
+					<img class="platen-slide" data-slide="1" src="{{ '/assets/platen/iphone-jane-eyre.png' | relative_url }}" width="660" height="1434" loading="lazy" alt="Jane Eyre open in Platen on an iPhone" aria-hidden="true" />
+					<img class="platen-slide" data-slide="2" src="{{ '/assets/platen/iphone-lory-dory.jpg' | relative_url }}" width="660" height="1434" loading="lazy" alt="The picture book Lory Dory open in Platen on an iPhone" aria-hidden="true" />
+				</div>
+
+				<div class="platen-mac">
+					<video class="platen-slide is-active" data-slide="0" src="{{ '/assets/platen/mac-read-aloud.mp4' | relative_url }}" poster="{{ '/assets/platen/mac-read-aloud-poster.jpg' | relative_url }}" width="1280" height="800" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Platen reading Jane Eyre aloud on a Mac, underlining each word as it's spoken"></video>
+					<img class="platen-slide" data-slide="1" src="{{ '/assets/platen/mac-jane-eyre.png' | relative_url }}" width="1280" height="800" loading="lazy" alt="Jane Eyre open in Platen on a Mac, two pages side by side" aria-hidden="true" />
+					<img class="platen-slide" data-slide="2" src="{{ '/assets/platen/mac-lory-dory.jpg' | relative_url }}" width="1280" height="800" loading="lazy" alt="The picture book Lory Dory open in Platen on a Mac, filling the window" aria-hidden="true" />
+				</div>
+
 			</div>
 
-			<div class="platen-mac">
-				<img src="{{ '/assets/platen/mac-jane-eyre.png' | relative_url }}" width="1280" height="800" alt="Jane Eyre open in Platen Reader on a Mac, showing two pages side by side and the reading controls" />
+			<div class="platen-carousel-nav">
+				<button type="button" class="platen-carousel-prev" aria-label="Previous screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+				<div class="platen-carousel-dots">
+					<button type="button" aria-label="Read aloud" aria-current="true"></button>
+					<button type="button" aria-label="A novel"></button>
+					<button type="button" aria-label="A picture book"></button>
+				</div>
+				<button type="button" class="platen-carousel-next" aria-label="Next screenshots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
 			</div>
+
+			<p class="platen-credit"><i>Lory Dory</i> by Brendon O&rsquo;Neill, illustrated by Sonia Dearling, from <a href="https://bookdash.org/">Book Dash</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
 		</div>
 
