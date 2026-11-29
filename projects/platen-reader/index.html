@@ -10,19 +10,22 @@
 #  `image` is the link-preview picture (og:image), via jekyll-seo-tag:
 #  an iPhone and Mac pair made from the read aloud videos' first frames.
 #
+#  The Download for Mac button links to the stable Platen-Reader.dmg on the
+#  latest full GitHub release, so it never needs changing.
+#
 #  EACH MAC RELEASE: update `mac_version` and `mac_size` below, when the new
-#  appcast.xml goes up. The download link, the line under the button and
-#  the app details for search engines all read them from here.
+#  appcast.xml goes up. The line under the button and the app details for
+#  search engines read them from here.
 # ============================================================================
 layout: default
 permalink: /projects/platen-reader/
 title: Platen Reader
 description: "Platen Reader is a free ebook reader for iPhone and Mac. Open a book and pick up where you left off, or have it read to you in a natural voice. No library, no account."
 image: /assets/platen/share.jpg
-mac_version: "1.0.26"
+mac_version: "1.0.31"
 mac_size: "5 MB"
 ---
-{%- capture mac_download -%}https://github.com/shahidhussain/platen-reader/releases/download/v{{ page.mac_version }}/Platen-Reader-{{ page.mac_version }}.dmg{%- endcapture -%}
+{%- capture mac_download -%}https://github.com/shahidhussain/platen-reader/releases/latest/download/Platen-Reader.dmg{%- endcapture -%}
 <link rel="stylesheet" href="{{ '/assets/platen/platen.css' | relative_url }}" />
 <script src="{{ '/assets/platen/carousel.js' | relative_url }}" defer></script>
 
@@ -62,8 +65,8 @@ mac_size: "5 MB"
 			<p class="platen-intro">A free ebook reader for iPhone and Mac. Open a book and pick up where you left off, or have it read to you in a natural voice.</p>
 
 			<!--
-				The Mac download is the disk image on the GitHub release (see
-				mac_version at the top). The iPhone app isn't out yet, so it's a
+				The Mac download is the disk image on the latest full GitHub
+				release, under a name that stays the same each version. The iPhone app isn't out yet, so it's a
 				line of text rather than a button nobody can press.
 				TODO: when it's on the App Store, add its badge beside the Mac
 				button, on the left, and drop the "coming soon" line.
