@@ -181,25 +181,27 @@
 			outline-offset: 3px;
 		}
 
-	.platen .platen-carousel-prev,
-	.platen .platen-carousel-next {
+	/* The arrows. Named through .platen-carousel-nav so these beat the
+	   reset above; otherwise the arrow sits on a line of text, a few
+	   pixels higher than the dots. */
+	.platen .platen-carousel-nav .platen-carousel-prev,
+	.platen .platen-carousel-nav .platen-carousel-next {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		border: 1px solid var(--platen-border);
 		color: var(--platen-muted);
-		transition: color 0.2s ease, border-color 0.2s ease;
+		transition: color 0.2s ease;
 	}
 
-		.platen .platen-carousel-prev:hover,
-		.platen .platen-carousel-next:hover {
+		.platen .platen-carousel-nav .platen-carousel-prev:hover,
+		.platen .platen-carousel-nav .platen-carousel-next:hover {
 			color: #000000;
-			border-color: rgba(0, 0, 0, 0.35);
 		}
 
 		.platen-carousel-nav svg {
+			display: block;
 			width: 1.1rem;
 			height: 1.1rem;
 			fill: none;
@@ -211,6 +213,7 @@
 
 	.platen-carousel-dots {
 		display: flex;
+		align-items: center;
 		gap: 0.25rem;
 	}
 
