@@ -5,8 +5,12 @@
    data-slide="N"; the one showing has .is-active. The dots in the nav set
    how many slides there are.
 
-   The carousel only moves when someone flips it: the arrows, a dot, a
-   swipe, or the left and right arrow keys once it has focus.
+   It moves on by itself every 14 seconds (AUTO_ADVANCE_MS). Once someone
+   flips it (the arrows, a dot, a swipe, or the left and right arrow keys
+   once it has focus), it stops moving on its own and stays under their
+   control. It also holds still while the pointer is over it or something
+   in it has focus, while it's off screen or the tab is hidden, and always
+   for readers who have asked for reduced motion.
 
    Videos have no controls. A slide's videos start together, and once all
    of them have finished they restart together, so a pair stays in step
@@ -26,6 +30,10 @@
 	var current = 0;
 	var onScreen = true;
 	var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+	var AUTO_ADVANCE_MS = 14000;
+	var autoAdvance = true;   // until someone flips it
+	var held = false;         // pointer over it, or focus inside it
+	var timer = null;
 
 	function items(n) {
 		return Array.prototype.slice.call(root.querySelectorAll('[data-slide="' + n + '"]'));
@@ -82,6 +90,23 @@
 		pauseAll();
 		current = n;
 		playFromStart(n);
+		schedule();
+	}
+
+	// Count down to the next slide, from the start, whenever the slide
+	// changes or the carousel can move again.
+	function schedule() {
+		clearTimeout(timer);
+		timer = null;
+		if (!autoAdvance || held || !canPlay()) return;
+		timer = setTimeout(function () { show(current + 1); }, AUTO_ADVANCE_MS);
+	}
+
+	// Someone flipped it: from now on it moves only when they do.
+	function flip(n) {
+		autoAdvance = false;
+		clearTimeout(timer);
+		show(n);
 	}
 
 	// When every video on the showing slide has ended, play them all again.
@@ -93,15 +118,15 @@
 		});
 	});
 
-	root.querySelector(".platen-carousel-prev").addEventListener("click", function () { show(current - 1); });
-	root.querySelector(".platen-carousel-next").addEventListener("click", function () { show(current + 1); });
+	root.querySelector(".platen-carousel-prev").addEventListener("click", function () { flip(current - 1); });
+	root.querySelector(".platen-carousel-next").addEventListener("click", function () { flip(current + 1); });
 	dots.forEach(function (d, i) {
-		d.addEventListener("click", function () { show(i); });
+		d.addEventListener("click", function () { flip(i); });
 	});
 
 	root.addEventListener("keydown", function (e) {
-		if (e.key === "ArrowLeft") { show(current - 1); e.preventDefault(); }
-		if (e.key === "ArrowRight") { show(current + 1); e.preventDefault(); }
+		if (e.key === "ArrowLeft") { flip(current - 1); e.preventDefault(); }
+		if (e.key === "ArrowRight") { flip(current + 1); e.preventDefault(); }
 	});
 
 	// Swipe left or right on the screenshots.
@@ -116,7 +141,7 @@
 		var dx = e.changedTouches[0].clientX - startX;
 		var dy = e.changedTouches[0].clientY - startY;
 		startX = null;
-		if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+		if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) flip(current + (dx < 0 ? 1 : -1));
 	}, { passive: true });
 
 	// Pause while the carousel is off screen or the tab is hidden; pick up
@@ -124,7 +149,20 @@
 	function resume() {
 		if (canPlay()) playFromStart(current);
 		else pauseAll();
+		schedule();
 	}
+
+	// Hold still while someone is looking closely or using the controls.
+	function hold(on) {
+		held = on;
+		schedule();
+	}
+	root.addEventListener("mouseenter", function () { hold(true); });
+	root.addEventListener("mouseleave", function () { hold(root.contains(document.activeElement)); });
+	root.addEventListener("focusin", function () { hold(true); });
+	root.addEventListener("focusout", function (e) {
+		if (!root.contains(e.relatedTarget)) hold(root.matches(":hover"));
+	});
 	if ("IntersectionObserver" in window) {
 		new IntersectionObserver(function (entries) {
 			onScreen = entries[0].isIntersecting;
