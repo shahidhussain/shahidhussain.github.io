@@ -47,20 +47,21 @@
 	}
 
 /* --------------------------------------------------------------------------
-   Download area: "coming soon" badges.
+   Download area: the Mac download button and "coming soon" badges.
 
-   These use the theme's own outlined `.button` inside `ul.actions`, the same
-   markup as the buttons on the Zoe and Zephy page. They are <span>s, not
-   links, so here they also lose the theme's hover colour and pointer: they
-   look like the site's buttons but don't invite a click. (The theme's own
-   `.disabled` class is not used: it fades a button to 25% opacity.)
+   These use the theme's own `.button` inside `ul.actions`, the same markup
+   as the buttons on the Zoe and Zephy page. A "coming soon" badge is a
+   <span>, not a link, so it also loses the theme's hover colour and
+   pointer: it looks like the site's buttons but doesn't invite a click.
+   (The theme's own `.disabled` class is not used: it fades a button to 25%
+   opacity.)
    -------------------------------------------------------------------------- */
 
 .platen .platen-soon {
 	margin-bottom: 1rem;
 }
 
-	.platen .platen-soon .button {
+	.platen .platen-soon span.button {
 		pointer-events: none;
 		cursor: default;
 	}
