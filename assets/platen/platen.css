@@ -71,7 +71,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Screenshots: a Mac window and an iPhone, side by side.
+   Screenshots: an iPhone and a Mac window, side by side.
    -------------------------------------------------------------------------- */
 
 .platen-shots {
@@ -227,7 +227,7 @@
 		padding-top: 3.5rem;
 	}
 
-	/* The phone moves below the window. */
+	/* The phone and the window stack, phone first. */
 	.platen-shots {
 		flex-direction: column;
 		align-items: center;
