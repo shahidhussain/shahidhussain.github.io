@@ -35,6 +35,12 @@
 		margin: 0 auto 2rem auto;
 	}
 
+	/* Split a two-line headline evenly, so no word is left alone on the
+	   second line. */
+	.platen .platen-hero h1 {
+		text-wrap: balance;
+	}
+
 	/* The theme gives a section header's paragraph a 6rem bottom margin; the
 	   intro sits outside the header instead, so only this spacing applies. */
 	.platen .platen-intro {
