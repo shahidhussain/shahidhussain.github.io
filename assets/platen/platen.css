@@ -48,6 +48,7 @@
 		color: var(--platen-muted);
 		max-width: 38rem;
 		margin: 0 auto 3rem auto;
+		text-wrap: balance;   /* no word left alone on the last line */
 	}
 
 /* --------------------------------------------------------------------------
