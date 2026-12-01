@@ -7,6 +7,12 @@
 #  under `.platen`, and are loaded by this page and its privacy and support
 #  pages only.
 #
+#  `title` feeds the browser tab, search results and link previews (the
+#  page's <h1> is written out below and stays "Platen Reader"). It leads with
+#  the name, then the words people search for: "EPUB reader" and "reads
+#  aloud". jekyll-seo-tag adds " | Shahid Hussain", so keep it near 50
+#  characters to fit the ~60 that search results show.
+#
 #  `image` is the link-preview picture (og:image), via jekyll-seo-tag:
 #  an iPhone and Mac pair made from the read aloud videos' first frames.
 #
@@ -19,11 +25,12 @@
 # ============================================================================
 layout: default
 permalink: /projects/platen-reader/
-title: Platen Reader
+title: "Platen Reader: free EPUB reader that reads aloud"
 description: "Platen Reader is a free ebook reader for iPhone and Mac, which reads your books to you like an audiobook. No library to maintain, no tracking, and no ads."
 image: /assets/platen/share.jpg
 mac_version: "1.0.31"
 mac_size: "5 MB"
+app_store: "https://apps.apple.com/us/app/platen-reader/id6839670943"
 ---
 {%- capture mac_download -%}https://github.com/shahidhussain/platen-reader/releases/latest/download/Platen-Reader.dmg{%- endcapture -%}
 <link rel="stylesheet" href="{{ '/assets/platen/platen.css' | relative_url }}" />
@@ -38,9 +45,10 @@ mac_size: "5 MB"
 	"name": "Platen Reader",
 	"description": {{ page.description | jsonify }},
 	"applicationCategory": "ReferenceApplication",
-	"operatingSystem": "macOS 14 or later",
+	"operatingSystem": "iOS 17 or later, iPadOS 17 or later, macOS 14 or later",
 	"softwareVersion": {{ page.mac_version | jsonify }},
 	"downloadUrl": {{ mac_download | jsonify }},
+	"installUrl": {{ page.app_store | jsonify }},
 	"fileSize": {{ page.mac_size | jsonify }},
 	"image": {{ '/assets/platen/icon.png' | absolute_url | jsonify }},
 	"screenshot": {{ '/assets/platen/share.jpg' | absolute_url | jsonify }},
@@ -65,17 +73,18 @@ mac_size: "5 MB"
 			<p class="platen-intro">A free ebook reader for iPhone and Mac, which reads your books to you like an audiobook. No library to maintain, no tracking, and no ads.</p>
 
 			<!--
-				The Mac download is the disk image on the latest full GitHub
-				release, under a name that stays the same each version. The iPhone app isn't out yet, so it's a
-				line of text rather than a button nobody can press.
-				TODO: when it's on the App Store, add its badge beside the Mac
-				button, on the left, and drop the "coming soon" line.
+				iPhone and iPad on the left: Apple's official App Store badge,
+				unaltered, as Apple's guidelines ask (from developer.apple.com,
+				kept here so the page loads nothing from Apple). Mac on the
+				right: the disk image on the latest full GitHub release, under a
+				name that stays the same each version.
 			-->
 			<ul class="actions special platen-download" aria-label="Downloads">
+				<li><a href="{{ page.app_store }}" class="platen-badge"><img src="{{ '/assets/platen/app-store-badge.svg' | relative_url }}" width="120" height="40" alt="Download on the App Store" /></a></li>
 				<li><a href="{{ mac_download }}" class="button primary">Download for Mac</a></li>
 			</ul>
-			<p class="platen-requirements">Version {{ page.mac_version }} &middot; {{ page.mac_size }} &middot; macOS 14 or later</p>
-			<p class="platen-requirements">Coming soon for iPhone (iOS 17 or later).</p>
+			<p class="platen-requirements">iPhone and iPad: iOS 17 or later</p>
+			<p class="platen-requirements">Mac: version {{ page.mac_version }} &middot; {{ page.mac_size }} &middot; macOS 14 or later</p>
 		</div>
 
 		<!--

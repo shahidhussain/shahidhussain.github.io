@@ -59,6 +59,23 @@
 
 .platen .platen-download {
 	margin-bottom: 1rem;
+	align-items: center;
+}
+
+/* Apple's App Store badge, sized to the height of the Mac button beside
+   it. The theme's dotted link underline is taken off. */
+.platen .platen-badge {
+	display: inline-block;
+	border-bottom: 0;
+	line-height: 0;
+	vertical-align: middle;
+}
+
+.platen .platen-badge img {
+	display: block;
+	height: 47px;
+	width: auto;
+	margin: 0 auto;
 }
 
 .platen .platen-requirements {
