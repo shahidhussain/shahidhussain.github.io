@@ -78,6 +78,15 @@
 	margin: 0 auto;
 }
 
+/* On phones the theme stacks the actions and stretches every button to
+   full width. The badge can't stretch (Apple's artwork keeps its shape),
+   so the Mac button keeps its own width too, and the two sit centred. */
+@media screen and (max-width: 480px) {
+	.platen ul.actions.platen-download li > .button {
+		width: auto;
+	}
+}
+
 .platen .platen-requirements {
 	font-size: 0.85rem;
 	color: var(--platen-muted);
