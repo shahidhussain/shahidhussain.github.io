@@ -53,24 +53,23 @@
 		return onScreen && !document.hidden && !reduceMotion.matches;
 	}
 
-	// Start a slide's videos from the beginning, together, once each has
-	// enough to play.
+	// Start a slide's videos from the beginning, together.
+	//
+	// Call play() straight away rather than waiting for the videos to load:
+	// Safari on iPhone doesn't fetch a video until it's asked to play, so
+	// waiting would mean waiting for ever. And only rewind a video that
+	// isn't already at the start, because Safari hides the poster after a
+	// rewind, leaving the frame blank until the video arrives.
 	function playFromStart(n) {
 		var vids = videos(n);
 		if (!vids.length || !canPlay()) return;
-		Promise.all(vids.map(function (v) {
+		vids.forEach(function (v) {
 			v.pause();
-			v.currentTime = 0;
-			if (v.readyState >= 3) return Promise.resolve();
-			return new Promise(function (resolve) {
-				v.addEventListener("canplay", resolve, { once: true });
-			});
-		})).then(function () {
-			if (n !== current || !canPlay()) return;
-			vids.forEach(function (v) {
-				var p = v.play();
-				if (p && p.catch) p.catch(function () {});
-			});
+			if (v.currentTime !== 0) v.currentTime = 0;
+		});
+		vids.forEach(function (v) {
+			var p = v.play();
+			if (p && p.catch) p.catch(function () {});   // e.g. Low Power Mode: the poster stays
 		});
 	}
 
@@ -191,6 +190,15 @@
 		}, { threshold: 0.25 }).observe(shots);
 	}
 	document.addEventListener("visibilitychange", resume);
+
+	// The stills are lazy-loaded, so the page itself loads first. Once it
+	// has, fetch the ones in frames that are showing (not the Mac frame on
+	// phones), so each is ready before its slide comes round.
+	window.addEventListener("load", function () {
+		Array.prototype.forEach.call(root.querySelectorAll("img.platen-slide"), function (img) {
+			if (img.offsetParent !== null) img.loading = "eager";
+		});
+	});
 	if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", resume);
 
 	resume();
