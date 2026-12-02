@@ -104,7 +104,11 @@ app_store: "https://apps.apple.com/us/app/platen-reader/id6839670943"
 			itself (videos, then 5 seconds per still) and stops back on the
 			videos; see carousel.js.
 
-			Lory Dory is CC BY 4.0, so its caption must keep the credit.
+			Slide 1 is Denslow's Mother Goose (1901, public domain): its title
+			page on the iPhone (a portrait page; Lory Dory's landscape spread
+			looked lost on a portrait phone) and pages 7 and 8 as a spread on
+			the Mac. If a CC BY book such as Lory Dory comes back, its caption
+			must credit it.
 		-->
 		<div class="platen-carousel" role="region" aria-roledescription="carousel" aria-label="Screenshots">
 
@@ -112,13 +116,13 @@ app_store: "https://apps.apple.com/us/app/platen-reader/id6839670943"
 
 				<div class="platen-phone">
 					<video class="platen-slide is-active" data-slide="0" src="{{ '/assets/platen/iphone-read-aloud.mp4' | relative_url }}" poster="{{ '/assets/platen/iphone-read-aloud-poster.jpg' | relative_url }}" width="660" height="1434" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Platen reading Jane Eyre aloud on an iPhone, underlining each word as it's spoken"></video>
-					<img class="platen-slide" data-slide="1" src="{{ '/assets/platen/iphone-lory-dory.jpg' | relative_url }}" width="660" height="1434" loading="lazy" alt="The picture book Lory Dory open in Platen on an iPhone" aria-hidden="true" />
+					<img class="platen-slide" data-slide="1" src="{{ '/assets/platen/iphone-mother-goose.jpg' | relative_url }}" width="660" height="1434" loading="lazy" alt="The title page of Denslow's Mother Goose open in Platen on an iPhone, its orange glowing to the edges of the screen" aria-hidden="true" />
 					<img class="platen-slide" data-slide="2" src="{{ '/assets/platen/iphone-tunnel.jpg' | relative_url }}" width="660" height="1434" loading="lazy" alt="The cover of The Tunnel Under the World by Frederik Pohl, shown in Platen on an iPhone" aria-hidden="true" />
 				</div>
 
 				<div class="platen-mac">
 					<video class="platen-slide is-active" data-slide="0" src="{{ '/assets/platen/mac-read-aloud.mp4' | relative_url }}" poster="{{ '/assets/platen/mac-read-aloud-poster.jpg' | relative_url }}" width="1280" height="800" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Platen reading Jane Eyre aloud on a Mac, underlining each word as it's spoken"></video>
-					<img class="platen-slide" data-slide="1" src="{{ '/assets/platen/mac-lory-dory.jpg' | relative_url }}" width="1280" height="800" loading="lazy" alt="The picture book Lory Dory open in Platen on a Mac, filling the window" aria-hidden="true" />
+					<img class="platen-slide" data-slide="1" src="{{ '/assets/platen/mac-mother-goose.jpg' | relative_url }}" width="1280" height="800" loading="lazy" alt="Denslow's Mother Goose open in Platen on a Mac, its title page and the page beside it side by side, filling the window" aria-hidden="true" />
 					<img class="platen-slide" data-slide="2" src="{{ '/assets/platen/mac-tunnel.jpg' | relative_url }}" width="1280" height="800" loading="lazy" alt="The cover of The Tunnel Under the World by Frederik Pohl, shown in Platen on a Mac" aria-hidden="true" />
 				</div>
 
@@ -126,7 +130,7 @@ app_store: "https://apps.apple.com/us/app/platen-reader/id6839670943"
 
 			<div class="platen-captions">
 				<p class="platen-caption is-active" data-slide="0">Read aloud follows each word as it&rsquo;s spoken.</p>
-				<p class="platen-caption" data-slide="1" aria-hidden="true">Picture books fill the screen.<span class="platen-credit"><i>Lory Dory</i> by Brendon O&rsquo;Neill, illustrated by Sonia Dearling, from <a href="https://bookdash.org/">Book Dash</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span></p>
+				<p class="platen-caption" data-slide="1" aria-hidden="true">Picture books fill the screen.<span class="platen-credit"><i>Denslow&rsquo;s Mother Goose</i> by W.&nbsp;W.&nbsp;Denslow (1901), in the public domain.</span></p>
 				<p class="platen-caption" data-slide="2" aria-hidden="true">Covers shown in full, against their own colours.</p>
 			</div>
 
