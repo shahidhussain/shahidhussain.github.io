@@ -83,8 +83,9 @@
 	width: auto;
 }
 
-/* On phones the theme stacks the actions at full width. The badges fit
-   side by side, so keep them in a row (they wrap on the narrowest). */
+/* On phones the theme stacks the actions at full width. At their own
+   40px height the badges fit side by side, so keep them in a row (they
+   wrap on the narrowest screens). */
 @media screen and (max-width: 480px) {
 	.platen ul.actions.platen-download {
 		flex-direction: row;
@@ -94,6 +95,14 @@
 	.platen ul.actions.platen-download li > * {
 		width: auto;
 		flex-grow: 0;
+	}
+
+	.platen ul.actions.platen-download {
+		gap: 0.75rem;
+	}
+
+	.platen .platen-badge img {
+		height: 40px;   /* Apple's own size for the artwork */
 	}
 }
 

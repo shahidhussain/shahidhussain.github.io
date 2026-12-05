@@ -33,7 +33,7 @@ mac_size: "5 MB"
 app_store: "https://apps.apple.com/us/app/platen-reader/id6839670943"
 ---
 {%- capture mac_download -%}https://github.com/shahidhussain/platen-reader/releases/latest/download/Platen-Reader.dmg{%- endcapture -%}
-<link rel="stylesheet" href="{{ '/assets/platen/platen.css' | relative_url }}?v=3" />
+<link rel="stylesheet" href="{{ '/assets/platen/platen.css' | relative_url }}?v=4" />
 <script src="{{ '/assets/platen/carousel.js' | relative_url }}?v=2" defer></script>
 
 <!-- App details for search engines (schema.org), alongside the page details
@@ -86,8 +86,8 @@ app_store: "https://apps.apple.com/us/app/platen-reader/id6839670943"
 				<li><a href="{{ page.app_store }}" class="platen-badge"><img src="{{ '/assets/platen/app-store-badge.svg' | relative_url }}" width="120" height="40" alt="Download on the App Store" /></a></li>
 				<li><a href="{{ page.app_store }}?platform=mac" class="platen-badge"><img src="{{ '/assets/platen/mac-app-store-badge.svg' | relative_url }}" width="156" height="40" alt="Download on the Mac App Store" /></a></li>
 			</ul>
-			<p class="platen-requirements">iPhone and iPad: iOS 17 or later &middot; Mac: macOS 14 or later</p>
-			<p class="platen-requirements">Or <a href="{{ mac_download }}">download the Mac app directly</a> (version {{ page.mac_version }}, {{ page.mac_size }}).</p>
+			<p class="platen-requirements">Requires iOS 17 or macOS 14 or later.</p>
+			<p class="platen-requirements">Or <a href="{{ mac_download }}">download the Mac app directly</a> (version&nbsp;{{ page.mac_version }}, {{ page.mac_size | replace: ' ', '&nbsp;' }}).</p>
 		</div>
 
 		<!--
