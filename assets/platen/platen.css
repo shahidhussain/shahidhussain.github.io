@@ -57,13 +57,19 @@
    small lines of detail under it.
    -------------------------------------------------------------------------- */
 
-.platen .platen-download {
-	margin-bottom: 1rem;
+.platen ul.actions.platen-download {
+	flex-wrap: wrap;
 	align-items: center;
+	gap: 1rem;
+	margin: 0 0 1rem 0;
 }
 
-/* Apple's App Store badge, sized to the height of the Mac button beside
-   it. The theme's dotted link underline is taken off. */
+.platen ul.actions.platen-download li {
+	padding: 0;
+}
+
+/* Apple's App Store badges. Both are the same height; the theme's dotted
+   link underline is taken off. */
 .platen .platen-badge {
 	display: inline-block;
 	border-bottom: 0;
@@ -73,17 +79,21 @@
 
 .platen .platen-badge img {
 	display: block;
-	height: 47px;
+	height: 44px;
 	width: auto;
-	margin: 0 auto;
 }
 
-/* On phones the theme stacks the actions and stretches every button to
-   full width. The badge can't stretch (Apple's artwork keeps its shape),
-   so the Mac button keeps its own width too, and the two sit centred. */
+/* On phones the theme stacks the actions at full width. The badges fit
+   side by side, so keep them in a row (they wrap on the narrowest). */
 @media screen and (max-width: 480px) {
-	.platen ul.actions.platen-download li > .button {
+	.platen ul.actions.platen-download {
+		flex-direction: row;
+	}
+
+	.platen ul.actions.platen-download li,
+	.platen ul.actions.platen-download li > * {
 		width: auto;
+		flex-grow: 0;
 	}
 }
 
